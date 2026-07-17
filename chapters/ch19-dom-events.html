@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOM and Events — Web Masterclass</title>
+<meta name="description" content="Manipulate the page and respond to users.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch19-dom-events.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 6</span><span class="pill">Chapter 19</span></p>
+<h1>DOM and Events</h1>
+<p style="color:var(--muted);font-size:1.05rem">Manipulate the page and respond to users.</p>
+
+<h2>What is the DOM?</h2>
+<p>The <strong>DOM</strong> (Document Object Model) is the browser's live, in-memory tree of your HTML. JavaScript uses it to read and change the page on the fly.</p>
+<div class="diagram">
+document
+ └── html
+      ├── head
+      │    └── title
+      └── body
+           ├── h1
+           └── p
+</div>
+
+<h2>Selecting elements</h2>
+<pre><code>document.getElementById("hero");
+document.querySelector(".card");        // first match
+document.querySelectorAll(".card");     // all matches (NodeList)</code></pre>
+
+<h2>Reading and changing</h2>
+<pre><code>const heading = document.querySelector("h1");
+heading.textContent = "New title!";
+heading.style.color = "tomato";
+heading.classList.add("active");
+heading.classList.toggle("open");
+heading.setAttribute("data-role", "banner");</code></pre>
+
+<h2>Creating elements</h2>
+<pre><code>const li = document.createElement("li");
+li.textContent = "New item";
+document.querySelector("ul").appendChild(li);</code></pre>
+
+<h2>Events</h2>
+<pre><code>const btn = document.querySelector("#save");
+btn.addEventListener("click", (event) =&gt; {
+  event.preventDefault();
+  console.log("clicked!", event.target);
+});</code></pre>
+
+<h3>Common events</h3>
+<table>
+<tr><th>Event</th><th>Fires when</th></tr>
+<tr><td>click</td><td>User clicks / taps</td></tr>
+<tr><td>input</td><td>Value of a form field changes</td></tr>
+<tr><td>submit</td><td>A form is submitted</td></tr>
+<tr><td>keydown</td><td>A key is pressed</td></tr>
+<tr><td>mouseenter / mouseleave</td><td>Pointer enters or leaves</td></tr>
+<tr><td>DOMContentLoaded</td><td>HTML is parsed and ready</td></tr>
+</table>
+
+<h2>Live example — todo add</h2>
+<pre><code>const form = document.querySelector("#todo-form");
+const input = document.querySelector("#todo-input");
+const list  = document.querySelector("#todo-list");
+
+form.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  const li = document.createElement("li");
+  li.textContent = text;
+  list.appendChild(li);
+  input.value = "";
+});</code></pre>
+
+<h2>Exercises</h2>
+<ol>
+<li>Build a "dark mode" toggle button that flips a class on <code>body</code>.</li>
+<li>Build a character counter for a textarea.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>The DOM lets you turn a static page into an app. Combine <code>querySelector</code>, <code>addEventListener</code>, and <code>classList</code> — you can build almost anything with just those three.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "querySelector returns...", "opts": ["All matches", "The first match", "A string", "A NodeList"], "a": 1}, {"q": "To listen for a click:", "opts": ["onClick(func)", "addEventListener('click', fn)", "on('click', fn)", "click.listen(fn)"], "a": 1}, {"q": "event.preventDefault does what for a form submit?", "opts": ["Cancels the default page reload", "Prevents typing", "Blocks all events", "Deletes data"], "a": 0}, {"q": "Modify an element's classes safely with...", "opts": ["className +=", "classList", "setClass", "style.class"], "a": 1}, {"q": "Fires when the HTML is parsed:", "opts": ["load", "DOMContentLoaded", "render", "ready"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch18-js-arrays-objects.html">← Previous</a><a href="ch20-async-fetch.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

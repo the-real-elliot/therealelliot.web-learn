@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Links, Images, Audio, Video, iframes — Web Masterclass</title>
+<meta name="description" content="Adding media and connecting pages together.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch06-html-media.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 3</span><span class="pill">Chapter 6</span></p>
+<h1>Links, Images, Audio, Video, iframes</h1>
+<p style="color:var(--muted);font-size:1.05rem">Adding media and connecting pages together.</p>
+
+<h2>Links (&lt;a&gt;)</h2>
+<pre><code>&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;Visit example&lt;/a&gt;
+&lt;a href="about.html"&gt;About page&lt;/a&gt;
+&lt;a href="#section-2"&gt;Jump within page&lt;/a&gt;
+&lt;a href="mailto:hi@you.com"&gt;Email me&lt;/a&gt;</code></pre>
+<ul>
+<li><code>href</code> — destination.</li>
+<li><code>target="_blank"</code> — open in new tab.</li>
+<li><code>rel="noopener"</code> — security best-practice when opening new tabs.</li>
+</ul>
+
+<h2>Images (&lt;img&gt;)</h2>
+<pre><code>&lt;img src="photo.jpg" alt="A brown dog running on the beach" width="600"&gt;</code></pre>
+<ul>
+<li><code>src</code> — the file path or URL.</li>
+<li><code>alt</code> — text for screen readers and fallback. <strong>Always provide it.</strong></li>
+<li>Prefer modern formats like <code>.webp</code> or <code>.avif</code> for smaller file sizes.</li>
+</ul>
+
+<div class="callout warn"><strong>Accessibility:</strong> Empty <code>alt=""</code> is correct for purely decorative images. Missing <code>alt</code> is never correct.</div>
+
+<h2>Audio and video</h2>
+<pre><code>&lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;
+
+&lt;video src="movie.mp4" controls width="480" poster="cover.jpg"&gt;
+  Your browser doesn't support video.
+&lt;/video&gt;</code></pre>
+<p><code>controls</code> shows the play/pause bar. <code>poster</code> is the preview frame for video.</p>
+
+<h2>iframes</h2>
+<p>An <code>iframe</code> embeds another web page inside yours — YouTube videos, maps, live playgrounds.</p>
+<pre><code>&lt;iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        width="560" height="315"
+        title="YouTube video"
+        allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+
+<h2>Exercises</h2>
+<ol>
+<li>Build a page with a photo, a caption, and a link to a source article.</li>
+<li>Embed a YouTube video below the photo.</li>
+<li>Try broken image paths and observe what the browser shows.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Media tags let you enrich a page with images, sound, video, and even other websites. Always include <code>alt</code> on images and prefer modern file formats.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Which attribute makes a link open in a new tab?", "opts": ["new='true'", "target='_blank'", "open='new'", "tab='new'"], "a": 1}, {"q": "The alt attribute is for...", "opts": ["Styling images", "Accessibility & fallback text", "Image compression", "Zoom levels"], "a": 1}, {"q": "To show video playback controls you add...", "opts": ["show", "controls", "play", "auto"], "a": 1}, {"q": "An &lt;iframe&gt; is used to...", "opts": ["Play audio", "Embed another page", "Load JavaScript", "Style forms"], "a": 1}, {"q": "Modern, small image format:", "opts": [".bmp", ".webp", ".tiff", ".psd"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch05-html-fundamentals.html">← Previous</a><a href="ch07-html-forms.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

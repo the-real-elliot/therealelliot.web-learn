@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Responsive Design — Mobile First — Web Masterclass</title>
+<meta name="description" content="Making websites look great on every screen size.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch13-responsive.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 4</span><span class="pill">Chapter 13</span></p>
+<h1>Responsive Design — Mobile First</h1>
+<p style="color:var(--muted);font-size:1.05rem">Making websites look great on every screen size.</p>
+
+<h2>The viewport meta tag</h2>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+<p>Without this line, mobile browsers pretend they're 980px wide and shrink your page. Always include it.</p>
+
+<h2>Mobile-first mindset</h2>
+<p>Write your default styles for small screens, then use <code>min-width</code> media queries to <em>add</em> complexity for larger screens. This is easier than trying to strip a desktop design down.</p>
+
+<h2>Media queries</h2>
+<pre><code>/* Mobile default */
+.card { padding: 16px; }
+
+/* Tablet */
+@media (min-width: 640px) {
+  .card { padding: 24px; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .card { padding: 32px; }
+}</code></pre>
+
+<h2>Fluid typography</h2>
+<pre><code>h1 { font-size: clamp(1.75rem, 4vw, 3rem); }</code></pre>
+<p><code>clamp(min, ideal, max)</code> scales the font-size fluidly between two limits — no media queries required.</p>
+
+<h2>Responsive images</h2>
+<pre><code>img { max-width: 100%; height: auto; display: block; }</code></pre>
+
+<h2>Common breakpoints</h2>
+<table>
+<tr><th>Device</th><th>min-width</th></tr>
+<tr><td>Small phones</td><td>&lt; 480px (default)</td></tr>
+<tr><td>Large phones</td><td>480px</td></tr>
+<tr><td>Tablets</td><td>768px</td></tr>
+<tr><td>Laptops</td><td>1024px</td></tr>
+<tr><td>Desktops</td><td>1280px+</td></tr>
+</table>
+
+<h2>Exercises</h2>
+<ol>
+<li>Take an existing page and add three breakpoints.</li>
+<li>Use <code>clamp()</code> to make your h1 fluid.</li>
+<li>Test in DevTools device mode (Ctrl+Shift+M).</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Design for the phone first, then enhance for bigger screens. Use flex/grid + <code>clamp()</code> + a couple of media queries and 95% of your responsive needs are solved.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Without the viewport tag mobile browsers...", "opts": ["Refuse to render", "Assume desktop width and zoom out", "Show only text", "Redirect to a mobile site"], "a": 1}, {"q": "Mobile-first uses which media query?", "opts": ["max-width", "min-width", "exact", "only screen"], "a": 1}, {"q": "clamp(1rem, 3vw, 2rem) does what?", "opts": ["Fixed 1rem", "Fluid between 1rem and 2rem", "Only 3vw", "Random size"], "a": 1}, {"q": "To make images shrink to their container:", "opts": ["max-width:100%", "width:100vw", "fit:auto", "resize:auto"], "a": 0}, {"q": "A common tablet breakpoint is roughly...", "opts": ["320px", "768px", "2000px", "4000px"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch12-grid.html">← Previous</a><a href="ch14-animations.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

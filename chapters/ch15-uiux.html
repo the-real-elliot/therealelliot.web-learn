@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI/UX Design Principles — Web Masterclass</title>
+<meta name="description" content="Color, typography, spacing, and hierarchy — the invisible craft.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch15-uiux.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 5</span><span class="pill">Chapter 15</span></p>
+<h1>UI/UX Design Principles</h1>
+<p style="color:var(--muted);font-size:1.05rem">Color, typography, spacing, and hierarchy — the invisible craft.</p>
+
+<h2>Hierarchy</h2>
+<p>Users don't read — they scan. A great layout tells the eye where to look first, second, third. Achieve hierarchy with <strong>size</strong>, <strong>weight</strong>, <strong>color</strong>, <strong>spacing</strong>, and <strong>position</strong>.</p>
+
+<h2>Color</h2>
+<ul>
+<li>Pick <strong>one</strong> primary color. Add a neutral (grays) and one accent.</li>
+<li>Use tools like <a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a> or <a href="https://oklch.com" target="_blank" rel="noopener">oklch.com</a>.</li>
+<li>Contrast must reach WCAG AA: at least 4.5:1 for body text.</li>
+</ul>
+
+<h2>Typography</h2>
+<ul>
+<li>One or two fonts is usually enough.</li>
+<li>Body ~16–18px, line-height 1.5–1.7.</li>
+<li>Line length: aim for 60–75 characters.</li>
+<li>Great free pairs: Inter + JetBrains Mono, Fraunces + Inter, Space Grotesk + IBM Plex Sans.</li>
+</ul>
+
+<h2>Spacing (the 8-point grid)</h2>
+<p>Use multiples of 4 or 8 for everything: 4, 8, 12, 16, 24, 32, 48, 64. Your UI will look intentional automatically.</p>
+
+<h2>Design systems</h2>
+<p>Define your colors, spacing, radii, shadows, and font sizes as tokens (CSS variables). Every component pulls from these tokens — no magic numbers scattered across the code.</p>
+
+<pre><code>:root {
+  --color-primary: #6ea8ff;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0,0,0,.08);
+}</code></pre>
+
+<h2>Modern trends (2025)</h2>
+<ul>
+<li>Bold typography, generous whitespace.</li>
+<li>Subtle gradients + soft shadows.</li>
+<li>Rounded corners (12–20px).</li>
+<li>Micro-interactions everywhere.</li>
+<li>Dark mode by default for tools; light mode for content.</li>
+</ul>
+
+<h2>Exercises</h2>
+<ol>
+<li>Pick a color palette and design tokens for your portfolio.</li>
+<li>Redesign an ugly government website in your notebook.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Design is not decoration; it is communication. Establish a system of tokens and stick to it religiously.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "WCAG AA contrast for body text:", "opts": ["2:1", "4.5:1", "10:1", "1:1"], "a": 1}, {"q": "Recommended line length:", "opts": ["20\u201330 chars", "60\u201375 chars", "200+ chars", "Any"], "a": 1}, {"q": "The 8-point grid means spacing uses...", "opts": ["Only 8px", "Multiples of 4 or 8", "Random values", "1rem exactly"], "a": 1}, {"q": "Design tokens live best in...", "opts": ["Inline styles", "CSS variables", "Comments", "JS strings"], "a": 1}, {"q": "Hierarchy is created through...", "opts": ["Color only", "Size, weight, color, spacing, position", "Random layout", "Underlining everything"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch14-animations.html">← Previous</a><a href="ch16-js-fundamentals.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

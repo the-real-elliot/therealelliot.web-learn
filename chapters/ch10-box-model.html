@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Box Model and Positioning — Web Masterclass</title>
+<meta name="description" content="Every element is a box. Learn to control it.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch10-box-model.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 4</span><span class="pill">Chapter 10</span></p>
+<h1>The Box Model and Positioning</h1>
+<p style="color:var(--muted);font-size:1.05rem">Every element is a box. Learn to control it.</p>
+
+<h2>The four boxes</h2>
+<div class="diagram">
++---------------------------- margin -----------------------------+
+|   +----------------------- border -----------------------+     |
+|   |   +------------------ padding ------------------+   |     |
+|   |   |                                              |   |     |
+|   |   |               CONTENT                        |   |     |
+|   |   +----------------------------------------------+   |     |
+|   +----------------------------------------------------+     |
++----------------------------------------------------------------+
+</div>
+<p>Every element has <strong>content</strong>, wrapped by <strong>padding</strong>, wrapped by <strong>border</strong>, wrapped by <strong>margin</strong>. Padding and border grow the element's size by default; margin pushes it away from neighbors.</p>
+
+<h2>The magic reset</h2>
+<pre><code>*, *::before, *::after {
+  box-sizing: border-box;
+}</code></pre>
+<p>With <code>border-box</code>, an element's declared width <em>includes</em> padding and border. This is what every professional stylesheet does — always.</p>
+
+<h2>Display</h2>
+<table>
+<tr><th>Value</th><th>Behavior</th></tr>
+<tr><td>block</td><td>Takes full width, stacks vertically (div, p)</td></tr>
+<tr><td>inline</td><td>Sits in the flow, ignores width/height (span, a)</td></tr>
+<tr><td>inline-block</td><td>Inline flow but respects width/height</td></tr>
+<tr><td>flex</td><td>Enables flexbox on children</td></tr>
+<tr><td>grid</td><td>Enables grid on children</td></tr>
+<tr><td>none</td><td>Removes element from the page</td></tr>
+</table>
+
+<h2>Positioning</h2>
+<ul>
+<li><code>static</code> — default flow.</li>
+<li><code>relative</code> — nudged from its normal spot; still takes space.</li>
+<li><code>absolute</code> — removed from flow, positioned relative to the nearest <em>positioned</em> ancestor.</li>
+<li><code>fixed</code> — pinned to the viewport (sticky headers, chat bubbles).</li>
+<li><code>sticky</code> — behaves like <code>relative</code> until it hits a threshold, then behaves like <code>fixed</code>.</li>
+</ul>
+
+<h2>Overflow</h2>
+<pre><code>.box { overflow: hidden;   /* clip anything that spills */ }
+.box { overflow: auto;     /* scrollbars if needed */ }</code></pre>
+
+<h2>Exercise — the classic card</h2>
+<pre><code>.card {
+  box-sizing: border-box;
+  width: 300px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+}</code></pre>
+
+<h2>Summary</h2>
+<p>Master the box model and everything else in CSS becomes manageable. Always use <code>box-sizing: border-box</code>. Prefer flex/grid to absolute positioning for layout.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Order from inside out:", "opts": ["Content \u2192 padding \u2192 border \u2192 margin", "Content \u2192 margin \u2192 padding \u2192 border", "Border \u2192 content \u2192 padding \u2192 margin", "Padding \u2192 content \u2192 margin \u2192 border"], "a": 0}, {"q": "With border-box, width includes...", "opts": ["Only content", "Content + padding + border", "Everything including margin", "Nothing"], "a": 1}, {"q": "Which is fixed to the viewport when scrolling?", "opts": ["absolute", "relative", "fixed", "static"], "a": 2}, {"q": "display:none causes the element to...", "opts": ["Turn invisible but keep space", "Be removed from the page", "Become inline", "Load slower"], "a": 1}, {"q": "To add scrollbars when content overflows:", "opts": ["overflow:hidden", "overflow:auto", "overflow:none", "clip:auto"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch09-css-fundamentals.html">← Previous</a><a href="ch11-flexbox.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

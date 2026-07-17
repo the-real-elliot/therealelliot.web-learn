@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheat Sheet — Web Masterclass</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+</nav></div></header>
+<article class="chapter">
+<h1>📄 The Full Cheat Sheet</h1>
+<p style="color:var(--muted)">HTML • CSS • JavaScript • Git — printable one-page reference.</p>
+
+<h2>HTML skeleton</h2>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Page title&lt;/title&gt;
+  &lt;meta name="description" content="Under 160 chars"&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+  &lt;script src="js/main.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h2>CSS essentials</h2>
+<pre><code>*, *::before, *::after { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+/* Flex center */
+.center { display:flex; justify-content:center; align-items:center; }
+
+/* Responsive grid */
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+/* Fluid heading */
+h1 { font-size: clamp(1.75rem, 4vw, 3rem); }
+
+/* Dark mode */
+:root { --bg: white; --fg: #111; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b1020; --fg:#e7ecff; } }
+body { background: var(--bg); color: var(--fg); }</code></pre>
+
+<h2>JavaScript essentials</h2>
+<pre><code>// Selecting
+const $ = (s, r=document) =&gt; r.querySelector(s);
+const $$ = (s, r=document) =&gt; [...r.querySelectorAll(s)];
+
+// Event
+$('#btn').addEventListener('click', () =&gt; { /* ... */ });
+
+// Fetch
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+// Array power
+arr.map(x =&gt; x*2);
+arr.filter(x =&gt; x &gt; 0);
+arr.reduce((a,b) =&gt; a+b, 0);
+
+// Local storage
+localStorage.setItem('k', JSON.stringify(v));
+const v = JSON.parse(localStorage.getItem('k') || 'null');</code></pre>
+
+<h2>Git essentials</h2>
+<pre><code>git init
+git add .
+git commit -m "message"
+git remote add origin URL
+git push -u origin main
+git checkout -b feature
+git pull</code></pre>
+
+<h2>Emmet shortcuts</h2>
+<table>
+<tr><th>Type</th><th>Expands to</th></tr>
+<tr><td>!</td><td>Full HTML skeleton</td></tr>
+<tr><td>ul&gt;li*5</td><td>ul with 5 li</td></tr>
+<tr><td>nav&gt;a*3</td><td>nav with 3 a</td></tr>
+<tr><td>.card*3</td><td>3 divs with class card</td></tr>
+<tr><td>#hero&gt;h1+p</td><td>div#hero with h1 and p</td></tr>
+</table>
+
+<a class="btn btn-primary" href="../index.html">← Back to contents</a>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+</body></html>

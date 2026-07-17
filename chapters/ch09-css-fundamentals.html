@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Fundamentals — Web Masterclass</title>
+<meta name="description" content="Selectors, colors, units, and how to actually make things look nice.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch09-css-fundamentals.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 4</span><span class="pill">Chapter 9</span></p>
+<h1>CSS Fundamentals</h1>
+<p style="color:var(--muted);font-size:1.05rem">Selectors, colors, units, and how to actually make things look nice.</p>
+
+<h2>Three ways to add CSS</h2>
+<pre><code>&lt;!-- 1. Inline (avoid) --&gt;
+&lt;p style="color: red"&gt;Hi&lt;/p&gt;
+
+&lt;!-- 2. Internal --&gt;
+&lt;style&gt; p { color: red; } &lt;/style&gt;
+
+&lt;!-- 3. External (recommended) --&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;</code></pre>
+
+<h2>Anatomy of a rule</h2>
+<pre><code>selector {
+  property: value;
+  property: value;
+}</code></pre>
+
+<h2>Selectors</h2>
+<table>
+<tr><th>Selector</th><th>Matches</th></tr>
+<tr><td>*</td><td>Every element</td></tr>
+<tr><td>p</td><td>Every &lt;p&gt;</td></tr>
+<tr><td>.card</td><td>class="card"</td></tr>
+<tr><td>#hero</td><td>id="hero"</td></tr>
+<tr><td>a:hover</td><td>Links on hover</td></tr>
+<tr><td>ul li</td><td>li anywhere inside a ul</td></tr>
+<tr><td>ul &gt; li</td><td>Direct child li of ul</td></tr>
+<tr><td>input[type=email]</td><td>Attribute match</td></tr>
+</table>
+
+<h2>Specificity — who wins?</h2>
+<p>When two rules conflict, CSS picks the more <em>specific</em> selector. Rough scoring:</p>
+<ul>
+<li>Inline style = 1000</li>
+<li>ID (<code>#foo</code>) = 100</li>
+<li>Class / attribute / pseudo-class = 10</li>
+<li>Tag / pseudo-element = 1</li>
+</ul>
+<p><code>#hero .btn</code> (110) beats <code>.btn</code> (10). Use classes; avoid IDs and <code>!important</code>.</p>
+
+<h2>Colors</h2>
+<pre><code>color: red;
+color: #ff5733;
+color: rgb(255, 87, 51);
+color: rgba(255, 87, 51, 0.5);
+color: hsl(12, 100%, 60%);
+color: oklch(0.7 0.15 30);   /* modern, perceptually uniform */</code></pre>
+
+<h2>Units</h2>
+<table>
+<tr><th>Unit</th><th>Best for</th></tr>
+<tr><td>px</td><td>Precise, fixed pixels</td></tr>
+<tr><td>%</td><td>Relative to parent</td></tr>
+<tr><td>em</td><td>Relative to parent font-size</td></tr>
+<tr><td>rem</td><td>Relative to root font-size (favorite)</td></tr>
+<tr><td>vw / vh</td><td>Percent of viewport width/height</td></tr>
+<tr><td>fr</td><td>Fraction of remaining space (Grid)</td></tr>
+</table>
+
+<h2>Typography basics</h2>
+<pre><code>body {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #222;
+}</code></pre>
+
+<h2>Exercises</h2>
+<ol>
+<li>Style a page with three colors, one font, and generous line-height.</li>
+<li>Change the same element using three different selectors and see which wins.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>CSS is a system of selectors and properties. Master selectors and specificity and everything else becomes easier.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "External CSS is linked with...", "opts": ["&lt;style&gt;", "&lt;link&gt;", "&lt;css&gt;", "&lt;script&gt;"], "a": 1}, {"q": "Which selector targets a class?", "opts": ["#name", "name", "*name", ".name"], "a": 3}, {"q": "Most specific:", "opts": ["p", "p.card", "#hero", "div p"], "a": 2}, {"q": "Which unit is relative to the root font size?", "opts": ["em", "rem", "px", "%"], "a": 1}, {"q": "Prefer over !important:", "opts": ["Inline styles", "More specific selectors", "Extra CSS files", "Global overrides"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch08-semantic-seo.html">← Previous</a><a href="ch10-box-model.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

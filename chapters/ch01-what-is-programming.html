@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is Programming? — Web Masterclass</title>
+<meta name="description" content="Software, hardware, and the mental model behind every computer.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch01-what-is-programming.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 1</span><span class="pill">Chapter 1</span></p>
+<h1>What is Programming?</h1>
+<p style="color:var(--muted);font-size:1.05rem">Software, hardware, and the mental model behind every computer.</p>
+
+<h2>Introduction</h2>
+<p>Before you write a single line of code, it helps to understand what a computer really is and what programmers actually <em>do</em>. This chapter builds that foundation using plain English and everyday analogies. By the end, you'll be able to describe — in your own words — what programming is, what software and hardware are, and why the web is such a special kind of software.</p>
+
+<h2>What is a computer?</h2>
+<p>A computer is a machine that follows instructions extremely quickly and extremely literally. It can add numbers, move data from one place to another, and compare two values — and it can do those simple operations billions of times per second. Everything else — video games, spreadsheets, TikTok, this book — is built on top of those tiny operations.</p>
+
+<h3>Real-life analogy</h3>
+<blockquote>Think of a computer as a very fast, very obedient short-order cook who cannot improvise. If you write a recipe (a <em>program</em>), the cook will follow it exactly. Forget a step and the meal is ruined; sneak a mistake in and the cook will happily serve it anyway.</blockquote>
+
+<h2>Hardware vs Software</h2>
+<p><strong>Hardware</strong> is anything you can physically touch: the screen, keyboard, chips inside your phone. <strong>Software</strong> is the set of instructions that tells the hardware what to do. Software is invisible — it's just patterns of ones and zeros stored in memory — but it is what turns a lifeless slab of metal into something useful.</p>
+
+<div class="diagram">
++---------------------+       +-------------------------+
+|      HARDWARE       |  <--  |        SOFTWARE         |
+|  CPU, RAM, Screen   |       |  Instructions (code)    |
++---------------------+       +-------------------------+
+</div>
+
+<h2>What is programming?</h2>
+<p><strong>Programming</strong> is the act of writing those instructions in a language the computer can understand. We don't write ones and zeros directly — that would take forever. Instead we use <em>programming languages</em> like HTML, CSS, JavaScript, Python, or C++. A special program called a <strong>compiler</strong> or <strong>interpreter</strong> then translates our human-readable code into the low-level instructions the CPU actually runs.</p>
+
+<h2>What is coding vs programming?</h2>
+<p>The two terms are used interchangeably in everyday conversation, but there's a subtle distinction:</p>
+<ul>
+<li><strong>Coding</strong> — the act of typing instructions in a language.</li>
+<li><strong>Programming</strong> — the broader discipline of solving a problem: planning, designing, coding, testing, debugging, maintaining.</li>
+</ul>
+<p>A carpenter doesn't just hammer nails; they measure, cut, plan, and build. A programmer doesn't just type; they think.</p>
+
+<h2>Why the web?</h2>
+<p>Web development is the most accessible way to learn programming because the tools are free, your browser is your runtime, and the results are visual and shareable. You'll see something on screen from day one.</p>
+
+<div class="callout tip"><strong>Professional tip:</strong> The best programmers spend far more time reading and thinking than typing. Don't be discouraged if progress feels mental rather than physical — that's the job.</div>
+
+<h2>Common beginner mistakes</h2>
+<ul>
+<li>Trying to memorize syntax before understanding concepts.</li>
+<li>Skipping the "why" and only copying code.</li>
+<li>Giving up after the first error — errors are the teacher.</li>
+</ul>
+
+<h2>Exercises</h2>
+<ol>
+<li><strong>Easy:</strong> In one sentence each, define hardware, software, and programming without looking above.</li>
+<li><strong>Medium:</strong> List three programs on your phone. For each, guess what kind of instructions they must contain.</li>
+<li><strong>Hard:</strong> Write a "recipe" (in plain English) that tells the short-order cook how to make a peanut butter and jelly sandwich. Assume the cook has never seen one before.</li>
+</ol>
+
+<h2>Cheat sheet</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Hardware</td><td>Physical parts you can touch</td></tr>
+<tr><td>Software</td><td>Instructions running on the hardware</td></tr>
+<tr><td>Program</td><td>A set of instructions for a specific task</td></tr>
+<tr><td>Language</td><td>Human-readable syntax for writing programs</td></tr>
+<tr><td>Bug</td><td>A mistake in a program</td></tr>
+<tr><td>Debugging</td><td>The process of finding and fixing bugs</td></tr>
+</table>
+
+<h2>Summary</h2>
+<p>A computer is a fast obedient machine. Hardware is the body, software is the mind. Programming is the craft of writing instructions that turn hardware into useful behavior. In the next chapter we'll zoom out and see how many computers, connected together, form the World Wide Web.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Which is an example of hardware?", "opts": ["Google Chrome", "A keyboard", "Instagram", "JavaScript"], "a": 1}, {"q": "Software is best described as...", "opts": ["Physical components", "Instructions the hardware follows", "Wi-Fi signals", "Web pages"], "a": 1}, {"q": "Programming languages exist because...", "opts": ["CPUs prefer English", "Writing raw 0s and 1s is impractical", "Browsers require them", "They're required by law"], "a": 1}, {"q": "The difference between coding and programming is roughly...", "opts": ["No difference at all", "Coding is typing; programming is the whole discipline", "Programming is easier", "Coding requires a degree"], "a": 1}, {"q": "What turns human-written code into instructions the CPU can run?", "opts": ["A compiler or interpreter", "A monitor", "A router", "A hard drive"], "a": 0}];</script><div class="chapter-nav">
+<span></span><a href="ch02-how-the-web-works.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

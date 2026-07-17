@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Blueprints — Web Masterclass</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="index.html">All Projects</a>
+<a href="../labs/lab-playground.html">Lab</a>
+</nav></div></header>
+
+<article class="chapter">
+<h1>Project Blueprints</h1>
+<p style="color:var(--muted)">Every project follows the same structure: <strong>Plan → Folder structure → Build steps → Homework → Professional upgrades</strong>.</p>
+
+<h2 id="portfolio">1. Personal Portfolio</h2>
+<h3>Plan</h3>
+<ul><li>Sections: Hero, About, Projects, Skills, Contact.</li><li>Sticky nav, smooth scroll, responsive.</li></ul>
+<h3>Folder</h3>
+<div class="diagram">
+portfolio/
+├── index.html
+├── css/style.css
+├── js/main.js
+└── images/
+</div>
+<h3>Build steps</h3>
+<ol>
+<li>Sketch on paper (mobile + desktop).</li>
+<li>Write semantic HTML: header, main (with sections), footer.</li>
+<li>Add design tokens in <code>:root</code>.</li>
+<li>Style hero with a fluid <code>clamp()</code> heading and CTA button.</li>
+<li>Use CSS Grid for the projects section (<code>auto-fit, minmax(280px, 1fr)</code>).</li>
+<li>Add scroll-based nav highlight in JS.</li>
+<li>Deploy to GitHub Pages.</li>
+</ol>
+<h3>Homework</h3>
+<ul><li>Dark mode toggle.</li><li>Fetch your GitHub repos and render them.</li></ul>
+<h3>Professional version</h3>
+<ul><li>Custom domain + analytics.</li><li>OG image + sitemap + robots.txt.</li><li>Lighthouse 100/100.</li></ul>
+
+<h2 id="restaurant">2. Restaurant Landing Page</h2>
+<p>Hero image, menu (grid of dishes), reservation form (HTML5 validation), map iframe, footer with socials. Use warm palette (#c05621 accent) and elegant serif for headings.</p>
+
+<h2 id="calculator">3. Calculator</h2>
+<p>4×5 CSS Grid of buttons, display at the top. JS with a simple state machine (current, previous, operator). Use <code>Function('return ' + expr)()</code> only after strict input sanitization, or a small parser.</p>
+
+<h2 id="todo">4. Todo App</h2>
+<p>Form + input + button. On submit, push into an array, render list, save to <code>localStorage</code>. Add filter tabs (All / Active / Done).</p>
+
+<h2 id="weather">5. Weather App</h2>
+<p>Fetch from Open-Meteo (<code>https://api.open-meteo.com/v1/forecast</code>) — no key required. Show current temp + 3 days. Icons via emoji or an open icon set.</p>
+
+<h2 id="saas">6. SaaS Landing Page</h2>
+<p>Hero + features (3-col grid) + pricing table + testimonial + CTA + footer. Use gradients, glassmorphism cards, and subtle animations on scroll.</p>
+
+<h2 id="blog">7. Blog</h2>
+<p>Static blog with a JSON index of posts (<code>posts.json</code>). Render list on the homepage, load individual post HTML on click.</p>
+
+<h2 id="dashboard">8. Admin Dashboard</h2>
+<p>CSS Grid layout: sidebar + topbar + content. Stat cards, table, empty chart placeholder. Perfect practice for grid areas.</p>
+
+<h2 id="netflix">9. Netflix Clone (UI)</h2>
+<p>Full-bleed hero with dark gradient overlay, horizontal-scroll rows using flexbox + <code>overflow-x:auto</code>, hover zoom on cards.</p>
+
+<h2 id="spotify">10. Spotify Clone (UI)</h2>
+<p>Sidebar library, main content with album grid, fixed player bar at the bottom. Practice CSS Grid + sticky positioning.</p>
+
+<h2 id="discord">11. Discord Clone (UI)</h2>
+<p>Three-column layout: server list, channels, chat. Use CSS variables for the deep navy palette.</p>
+
+<h2 id="store">12. E-commerce Store</h2>
+<p>Product grid with filter chips, cart drawer, checkout page. Data from a local JSON file. Cart persisted in localStorage.</p>
+
+<h2 id="chat">13. Chat App (UI)</h2>
+<p>Message bubbles (mine on right, others on left), typing indicator, timestamp, auto-scroll on new message.</p>
+
+<h2 id="gaming">14. Gaming Website</h2>
+<p>Cinematic hero video (autoplay, muted, loop), animated stat counters on scroll (IntersectionObserver), neon design tokens.</p>
+
+<h2 id="capstone">🎓 Capstone — Complete Multi-Page Site</h2>
+<p>Combine everything: multi-page site with shared header/footer, custom design system, one dynamic page fetching real data, deployed to GitHub Pages with a custom domain and 90+ Lighthouse score. Submit the GitHub URL as your final assignment.</p>
+
+<div class="callout tip"><strong>How to use these blueprints:</strong> Start with the plan, sketch on paper first, then code. Deploy every project to GitHub Pages the same day you finish it — you'll build a portfolio of 14+ live sites by the end of the course.</div>
+
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+</body></html>

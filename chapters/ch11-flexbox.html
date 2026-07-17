@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flexbox — The Complete Guide — Web Masterclass</title>
+<meta name="description" content="One-dimensional layouts made simple.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch11-flexbox.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 4</span><span class="pill">Chapter 11</span></p>
+<h1>Flexbox — The Complete Guide</h1>
+<p style="color:var(--muted);font-size:1.05rem">One-dimensional layouts made simple.</p>
+
+<h2>Why flexbox?</h2>
+<p>Before flexbox, centering a box vertically was a legendary meme. Now it's one line. Flexbox is designed for arranging items along a single axis — a row or a column.</p>
+
+<h2>The two players</h2>
+<ul>
+<li>The <strong>container</strong> — the parent element you put <code>display: flex</code> on.</li>
+<li>The <strong>items</strong> — its direct children.</li>
+</ul>
+
+<h2>Container properties</h2>
+<pre><code>.container {
+  display: flex;
+  flex-direction: row;        /* row | column */
+  justify-content: center;    /* main axis alignment */
+  align-items: center;        /* cross axis alignment */
+  gap: 16px;
+  flex-wrap: wrap;
+}</code></pre>
+
+<h3>justify-content values</h3>
+<div class="diagram">
+flex-start:    [A][B][C]__________
+center:        _____[A][B][C]_____
+flex-end:      __________[A][B][C]
+space-between: [A]___[B]___[C]
+space-around:  _[A]__[B]__[C]_
+space-evenly:  _[A]_[B]_[C]_
+</div>
+
+<h2>Item properties</h2>
+<pre><code>.item {
+  flex-grow: 1;   /* how greedily it grows */
+  flex-shrink: 1; /* how willingly it shrinks */
+  flex-basis: 0;  /* starting size */
+  /* shorthand */
+  flex: 1;        /* == 1 1 0 */
+}</code></pre>
+
+<h2>Recipe: perfectly centered content</h2>
+<pre><code>.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}</code></pre>
+
+<h2>Recipe: responsive nav</h2>
+<pre><code>nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}</code></pre>
+
+<h2>Exercises</h2>
+<ol>
+<li>Center a login card both horizontally and vertically.</li>
+<li>Build a 3-column feature section that wraps on mobile.</li>
+<li>Try each value of <code>justify-content</code> in <a href="../labs/lab-playground.html">the Lab</a>.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Flexbox is the workhorse of modern web layout. Learn <code>justify-content</code>, <code>align-items</code>, <code>gap</code>, and <code>flex: 1</code> — you'll use them every day.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "To enable flexbox on the parent you set...", "opts": ["flex:1", "display:flex", "layout:flex", "align:flex"], "a": 1}, {"q": "justify-content aligns items along...", "opts": ["The main axis", "The cross axis", "The z-axis", "The border"], "a": 0}, {"q": "flex:1 is shorthand for...", "opts": ["1 1 0", "1 0 auto", "1 0 100%", "0 0 0"], "a": 0}, {"q": "To create space between flex items use...", "opts": ["margin:0", "gap", "padding", "spacing"], "a": 1}, {"q": "To wrap items to a new line:", "opts": ["overflow:wrap", "flex-wrap:wrap", "wrap:true", "break:line"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch10-box-model.html">← Previous</a><a href="ch12-grid.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

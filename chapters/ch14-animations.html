@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animations, Transitions, Modern Effects — Web Masterclass</title>
+<meta name="description" content="Bring your interfaces to life with polish and delight.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch14-animations.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 4</span><span class="pill">Chapter 14</span></p>
+<h1>Animations, Transitions, Modern Effects</h1>
+<p style="color:var(--muted);font-size:1.05rem">Bring your interfaces to life with polish and delight.</p>
+
+<h2>Transitions — the easy win</h2>
+<pre><code>.btn {
+  background: #6ea8ff;
+  transition: background .2s ease, transform .2s ease;
+}
+.btn:hover {
+  background: #a78bfa;
+  transform: translateY(-2px);
+}</code></pre>
+<p>Any change to a transitioned property is animated smoothly instead of jumping.</p>
+
+<h2>Keyframes — full animations</h2>
+<pre><code>@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.card { animation: fade-in .6s ease both; }</code></pre>
+
+<h2>Transforms</h2>
+<pre><code>transform: translateX(20px);
+transform: rotate(15deg);
+transform: scale(1.05);
+transform: translate(10px, 20px) rotate(5deg) scale(1.1);</code></pre>
+
+<h2>Gradients</h2>
+<pre><code>background: linear-gradient(90deg, #6ea8ff, #a78bfa);
+background: radial-gradient(circle at top left, #21d4a4, #6ea8ff);</code></pre>
+
+<h2>Glassmorphism</h2>
+<pre><code>.glass {
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 16px;
+}</code></pre>
+
+<h2>Dark mode</h2>
+<pre><code>:root { --bg: white; --text: black; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b1020; --text: #e7ecff; }
+}
+body { background: var(--bg); color: var(--text); }</code></pre>
+<p>Define colors as CSS variables and override them for dark mode — one place, everything switches.</p>
+
+<h2>Reduced motion</h2>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}</code></pre>
+<p>Respect users who get motion sickness.</p>
+
+<h2>Exercises</h2>
+<ol>
+<li>Add a hover lift + shadow to every card on your page.</li>
+<li>Animate a section in from below as it enters the screen.</li>
+<li>Add a dark-mode override using CSS variables.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Small transitions transform an amateur design into a professional one. Prefer <code>transform</code> and <code>opacity</code> (GPU-accelerated) over animating things like <code>width</code> or <code>top</code>.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Best property to animate for performance:", "opts": ["width", "top", "transform", "margin"], "a": 2}, {"q": "backdrop-filter: blur enables which effect?", "opts": ["Dark mode", "Glassmorphism", "Neumorphism", "Skeuomorphism"], "a": 1}, {"q": "Which pseudo detects dark mode?", "opts": ["@media dark", "@media (prefers-color-scheme:dark)", "@dark", "@theme:dark"], "a": 1}, {"q": "Keyframes are defined with...", "opts": ["@animate", "@keyframes", "@motion", "@frames"], "a": 1}, {"q": "prefers-reduced-motion is for...", "opts": ["Slow computers", "Accessibility", "Battery saving", "IE support"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch13-responsive.html">← Previous</a><a href="ch15-uiux.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

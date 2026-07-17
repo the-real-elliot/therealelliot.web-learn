@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Static vs Dynamic Websites — Web Masterclass</title>
+<meta name="description" content="Understand the difference and know which one to build.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch03-static-vs-dynamic.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 1</span><span class="pill">Chapter 3</span></p>
+<h1>Static vs Dynamic Websites</h1>
+<p style="color:var(--muted);font-size:1.05rem">Understand the difference and know which one to build.</p>
+
+<h2>Introduction</h2>
+<p>When a browser asks a server for a page, the server can respond in two very different ways. Understanding this distinction is the difference between building a portfolio website (easy) and Instagram (hard).</p>
+
+<h2>Static websites</h2>
+<p>A <strong>static</strong> site is a pile of pre-written files. When someone requests <code>about.html</code>, the server literally reads that file off disk and sends its contents back — no thinking required.</p>
+<ul>
+<li>Fast, cheap, secure, easy to host (GitHub Pages, Netlify).</li>
+<li>Every visitor gets exactly the same file.</li>
+<li>Perfect for: portfolios, marketing pages, documentation, blogs.</li>
+</ul>
+
+<h2>Dynamic websites</h2>
+<p>A <strong>dynamic</strong> site runs code on the server for every request and builds a page on the fly. That's how you get personalized feeds, logins, shopping carts, and comments.</p>
+<ul>
+<li>Requires a server-side language (Node.js, Python, PHP, Ruby, Go…).</li>
+<li>Almost always talks to a <strong>database</strong> to store users, posts, orders.</li>
+<li>Perfect for: social networks, e-commerce, dashboards, chat apps.</li>
+</ul>
+
+<div class="diagram">
+STATIC                          DYNAMIC
++----------+                    +----------+       +----------+
+| Request  | --->               | Request  | --->  | Server   |
++----------+                    +----------+       | + code   |
+      |                                            | + DB     |
+      v                                            +----------+
++----------+                                         |
+| Serve    |                                         v
+| file.html|                                    Build page,
++----------+                                    send response
+</div>
+
+<h2>The modern middle ground</h2>
+<p>Today most professional websites blend both: the <em>shell</em> is static (super fast, delivered from a CDN) and specific parts fetch dynamic data using JavaScript — a technique called a <strong>single-page app</strong> (SPA) or, more recently, a <em>hybrid</em> app. You'll build both kinds in this course.</p>
+
+<div class="callout tip"><strong>Tip:</strong> Start with static. It's 90% of what beginners need and it teaches the fundamentals that everything else builds on.</div>
+
+<h2>Exercises</h2>
+<ol>
+<li>Classify each of these as mostly static or mostly dynamic: <em>mywedding.com</em>, <em>gmail.com</em>, <em>news.ycombinator.com</em>, a restaurant menu page.</li>
+<li>Open Instagram in your browser. Refresh. Would the same HTML come back for a different user? Why not?</li>
+</ol>
+
+<h2>Cheat sheet</h2>
+<table>
+<tr><th>Static</th><th>Dynamic</th></tr>
+<tr><td>Same file for everyone</td><td>Page built per request</td></tr>
+<tr><td>No DB needed</td><td>Usually needs a database</td></tr>
+<tr><td>Cheap / free hosting</td><td>Needs a server that runs code</td></tr>
+<tr><td>Great for content sites</td><td>Great for apps</td></tr>
+</table>
+
+<h2>Summary</h2>
+<p>Static sites ship files; dynamic sites ship code that generates files. This course focuses on static websites first — you can host them for free and they teach every fundamental skill. Once you know HTML, CSS, and JavaScript, moving to a dynamic backend is a small step, not a huge one.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "A static site sends the same HTML to...", "opts": ["No one", "Every visitor", "Only logged in users", "Only mobile users"], "a": 1}, {"q": "Which needs a database?", "opts": ["A static portfolio", "An Instagram-style feed", "A single index.html", "A CSS file"], "a": 1}, {"q": "GitHub Pages is ideal for...", "opts": ["Live streaming", "Static websites", "Video encoding", "Databases"], "a": 1}, {"q": "A SPA is a...", "opts": ["Static Page Assembly", "Single Page App", "Server Push Application", "Simple PHP App"], "a": 1}, {"q": "Best starting point for beginners:", "opts": ["Building a dynamic backend", "Static websites", "Machine learning", "Compilers"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch02-how-the-web-works.html">← Previous</a><a href="ch04-dev-environment.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

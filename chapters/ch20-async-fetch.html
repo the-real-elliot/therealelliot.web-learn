@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Async, Promises, and Fetch — Web Masterclass</title>
+<meta name="description" content="Talking to APIs without freezing the page.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch20-async-fetch.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 6</span><span class="pill">Chapter 20</span></p>
+<h1>Async, Promises, and Fetch</h1>
+<p style="color:var(--muted);font-size:1.05rem">Talking to APIs without freezing the page.</p>
+
+<h2>Why async?</h2>
+<p>Some things take time — downloading data, reading files, waiting for the user. JavaScript is single-threaded, so if we waited, the whole page would freeze. Instead we say: "start this, and let me know when it's done." That's asynchronous programming.</p>
+
+<h2>Promises</h2>
+<pre><code>fetch("https://api.example.com/users")
+  .then(response =&gt; response.json())
+  .then(users =&gt; console.log(users))
+  .catch(err =&gt; console.error(err));</code></pre>
+
+<h2>async / await — much cleaner</h2>
+<pre><code>async function loadUsers() {
+  try {
+    const res = await fetch("https://api.example.com/users");
+    if (!res.ok) throw new Error("Request failed: " + res.status);
+    const users = await res.json();
+    console.log(users);
+  } catch (err) {
+    console.error(err);
+  }
+}
+loadUsers();</code></pre>
+
+<h3>Line-by-line</h3>
+<ul>
+<li><code>async</code> marks a function so it can use <code>await</code>.</li>
+<li><code>await</code> pauses the function (not the page) until the promise resolves.</li>
+<li>Always check <code>res.ok</code> — <code>fetch</code> only rejects on network errors, not HTTP 404 or 500.</li>
+<li>Wrap in <code>try/catch</code> to handle failures.</li>
+</ul>
+
+<h2>Fetching with options (POST)</h2>
+<pre><code>await fetch("/api/notes", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "New note", body: "Hello" })
+});</code></pre>
+
+<h2>JSON</h2>
+<p>JSON is a text format for data. It looks like JavaScript objects: <code>{"name":"Ada","age":30}</code>.</p>
+<pre><code>const text = JSON.stringify(obj);   // object → string
+const obj  = JSON.parse(text);      // string → object</code></pre>
+
+<h2>Exercises</h2>
+<ol>
+<li>Fetch and display posts from <code>https://jsonplaceholder.typicode.com/posts</code>.</li>
+<li>Add a loading spinner while the request is in-flight and an error message on failure.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Use <code>async/await</code>, always <code>try/catch</code>, always check <code>res.ok</code>. This trio handles 99% of API work you'll ever do.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "await can be used inside...", "opts": ["Any function", "async functions only", "Loops only", "Global scope only"], "a": 1}, {"q": "fetch rejects when...", "opts": ["Response is 404", "Response is 500", "There's a network error", "Response is slow"], "a": 2}, {"q": "Convert an object to a JSON string:", "opts": ["JSON.parse(obj)", "JSON.stringify(obj)", "obj.toJSON()", "String(obj)"], "a": 1}, {"q": "To send JSON in a POST body, set header:", "opts": ["text/plain", "application/xml", "application/json", "form-data"], "a": 2}, {"q": "await pauses...", "opts": ["The entire browser", "Only the async function", "All timers", "Nothing"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch19-dom-events.html">← Previous</a><a href="ch21-js-modern.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

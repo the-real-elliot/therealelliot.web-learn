@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the Web Works — Web Masterclass</title>
+<meta name="description" content="Browsers, HTTP/HTTPS, DNS, hosting, servers, and the client/server model.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch02-how-the-web-works.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 1</span><span class="pill">Chapter 2</span></p>
+<h1>How the Web Works</h1>
+<p style="color:var(--muted);font-size:1.05rem">Browsers, HTTP/HTTPS, DNS, hosting, servers, and the client/server model.</p>
+
+<h2>Introduction</h2>
+<p>The web looks like magic — you type an address and, in a fraction of a second, a fully-formed page appears. Underneath, it is a beautifully choreographed conversation between two computers. This chapter shows you the whole dance.</p>
+
+<h2>Client and server</h2>
+<p>A <strong>client</strong> is any program that <em>asks</em> for something — most often, a web browser. A <strong>server</strong> is a program (running on a computer somewhere in the world) that <em>answers</em> those requests. Every page you visit is a client asking a server: "Please send me this page."</p>
+<div class="diagram">
+   CLIENT (browser)                   SERVER (Google, GitHub, ...)
+   +------------+     request         +----------------+
+   |            |  ---------------->  |                |
+   |  You type  |                     |  Prepares the  |
+   |  a URL     |  <----------------  |  response      |
+   +------------+     response        +----------------+
+</div>
+
+<h2>URL, domain, IP</h2>
+<p>A <strong>URL</strong> (Uniform Resource Locator) is the address you type. For example, <code>https://example.com/blog/hello?utm=x#top</code> breaks down into:</p>
+<ul>
+<li><strong>Scheme</strong> — <code>https</code> (the protocol / language spoken)</li>
+<li><strong>Domain</strong> — <code>example.com</code> (a human-friendly name)</li>
+<li><strong>Path</strong> — <code>/blog/hello</code> (which page)</li>
+<li><strong>Query</strong> — <code>?utm=x</code> (extra parameters)</li>
+<li><strong>Fragment</strong> — <code>#top</code> (a spot within the page)</li>
+</ul>
+<p>Computers don't actually use names — they use <strong>IP addresses</strong> like <code>93.184.216.34</code>. Names exist for humans.</p>
+
+<h2>DNS — the phone book of the internet</h2>
+<p><strong>DNS</strong> (Domain Name System) translates <code>example.com</code> into an IP address. Every time you visit a new site, your computer asks a DNS server, "what's the IP for this name?" and the DNS server answers.</p>
+
+<h3>Real-life analogy</h3>
+<blockquote>DNS is the contacts app on your phone. You tap "Mom" — you don't type her phone number — but under the hood the phone dials the number.</blockquote>
+
+<h2>HTTP and HTTPS</h2>
+<p><strong>HTTP</strong> (HyperText Transfer Protocol) is the language browsers and servers speak. A request looks like:</p>
+<pre><code>GET /index.html HTTP/1.1
+Host: example.com
+User-Agent: Chrome/120</code></pre>
+<p>The server responds:</p>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/html
+
+&lt;!doctype html&gt;&lt;html&gt;...&lt;/html&gt;</code></pre>
+<p><strong>HTTPS</strong> is HTTP with an extra layer of encryption (TLS). It scrambles the conversation so nobody eavesdropping on the network can read it. Every modern site should use HTTPS — browsers now show a warning otherwise.</p>
+
+<h2>What does a browser actually do?</h2>
+<ol>
+<li>Reads the URL you typed.</li>
+<li>Uses DNS to find the server's IP address.</li>
+<li>Opens a connection and sends an HTTP request.</li>
+<li>Receives HTML, CSS, JS, and images.</li>
+<li>Parses the HTML into a tree (the <em>DOM</em>).</li>
+<li>Applies CSS to style it.</li>
+<li>Runs JavaScript to add interactivity.</li>
+<li>Paints pixels on your screen.</li>
+</ol>
+
+<h2>Hosting</h2>
+<p>To make a website reachable, you need a computer that stays on 24/7 and is connected to the internet. That's a <strong>server</strong>, usually rented from a <strong>hosting provider</strong> (GitHub Pages, Netlify, Vercel, AWS…). You upload your files; they serve them to visitors.</p>
+
+<div class="callout note"><strong>Note:</strong> The site you're reading right now was built to be hosted on <em>GitHub Pages</em> — a free hosting service for static websites.</div>
+
+<h2>Common beginner mistakes</h2>
+<ul>
+<li>Confusing the domain with the site itself. The domain is just a name pointing to a server.</li>
+<li>Thinking HTTPS makes the content itself secure — it only secures the transport.</li>
+</ul>
+
+<h2>Exercises</h2>
+<ol>
+<li>Break down the URL <code>https://developer.mozilla.org/en-US/docs/Web/HTML?ref=x#nav</code> into its parts.</li>
+<li>Open your browser's DevTools (F12) → Network tab. Reload any page and count how many requests were made.</li>
+<li>Explain to a friend, in one paragraph, what happens when you type "youtube.com" into a browser.</li>
+</ol>
+
+<h2>Cheat sheet</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Client</td><td>Program that requests (e.g. browser)</td></tr>
+<tr><td>Server</td><td>Program that responds</td></tr>
+<tr><td>URL</td><td>Address of a resource</td></tr>
+<tr><td>DNS</td><td>Name → IP translation</td></tr>
+<tr><td>HTTP/HTTPS</td><td>Protocol for web communication</td></tr>
+<tr><td>Hosting</td><td>Placing your files on a public server</td></tr>
+</table>
+
+<h2>Summary</h2>
+<p>The web is a two-way conversation. A client asks, a server answers, DNS handles the address book, HTTPS protects the conversation, and hosting keeps the server online. Next, we'll see how <em>what</em> the server answers with — static files or dynamically generated pages — changes how a website behaves.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "DNS translates...", "opts": ["HTML into CSS", "Domain names into IP addresses", "Passwords into tokens", "Text into HTTPS"], "a": 1}, {"q": "HTTPS differs from HTTP because it...", "opts": ["Is faster", "Encrypts the traffic", "Uses images", "Requires a login"], "a": 1}, {"q": "Which piece is the client?", "opts": ["The DNS server", "The web browser", "The database", "GitHub Pages"], "a": 1}, {"q": "After DNS resolves the name, the browser sends a...", "opts": ["Text message", "HTTP request", "Bluetooth ping", "Compiler"], "a": 1}, {"q": "A 200 OK response means...", "opts": ["Not found", "Server error", "Success", "Redirect"], "a": 2}];</script><div class="chapter-nav">
+<a href="ch01-what-is-programming.html">← Previous</a><a href="ch03-static-vs-dynamic.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

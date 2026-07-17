@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deployment, Domains, SEO, Performance — Web Masterclass</title>
+<meta name="description" content="Ship your site to the world — fast, secure, and searchable.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch23-deployment.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 8</span><span class="pill">Chapter 23</span></p>
+<h1>Deployment, Domains, SEO, Performance</h1>
+<p style="color:var(--muted);font-size:1.05rem">Ship your site to the world — fast, secure, and searchable.</p>
+
+<h2>Hosting options</h2>
+<table>
+<tr><th>Provider</th><th>Best for</th></tr>
+<tr><td>GitHub Pages</td><td>Simple static sites, free</td></tr>
+<tr><td>Netlify</td><td>Static + forms + serverless, free tier</td></tr>
+<tr><td>Vercel</td><td>Static + Next.js, free tier</td></tr>
+<tr><td>Cloudflare Pages</td><td>Fastest edge network</td></tr>
+</table>
+
+<h2>Custom domain</h2>
+<ol>
+<li>Buy a domain (Namecheap, Cloudflare, Porkbun).</li>
+<li>Point its <em>A</em> or <em>CNAME</em> records to your host.</li>
+<li>Enable HTTPS (free via Let's Encrypt — auto with all hosts above).</li>
+</ol>
+
+<h2>Performance checklist</h2>
+<ul>
+<li>Compress images (convert to WebP/AVIF).</li>
+<li>Use <code>loading="lazy"</code> on images below the fold.</li>
+<li>Minify CSS/JS in production.</li>
+<li>Use system fonts or self-hosted fonts with <code>font-display: swap</code>.</li>
+<li>Avoid heavy libraries when a few lines of vanilla JS will do.</li>
+<li>Score your site on <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> — aim for 90+.</li>
+</ul>
+
+<h2>SEO checklist</h2>
+<ul>
+<li>Unique title + meta description per page.</li>
+<li>Semantic HTML (one h1, proper landmarks).</li>
+<li>Descriptive alt text on images.</li>
+<li>Sitemap.xml + robots.txt.</li>
+<li>Open Graph tags for social sharing.</li>
+<li>Fast &amp; mobile-friendly.</li>
+</ul>
+
+<h2>Final checklist before publishing</h2>
+<ol>
+<li>Test on real mobile.</li>
+<li>Broken links? Run <a href="https://www.deadlinkchecker.com/">deadlinkchecker</a>.</li>
+<li>Check Console for JS errors.</li>
+<li>Lighthouse audit (in DevTools).</li>
+<li>Add Google Analytics or Plausible.</li>
+</ol>
+
+<h2>Congratulations 🎓</h2>
+<p>You've reached the end of the core curriculum. You now know how to design, build, and ship a modern professional website from scratch. Head to the <a href="../projects/index.html">Project Gallery</a> to keep building.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Free static hosting from Microsoft/GitHub:", "opts": ["Vercel", "GitHub Pages", "AWS", "Firebase"], "a": 1}, {"q": "Best image format for the modern web:", "opts": ["BMP", "WebP or AVIF", "TIFF", "PSD"], "a": 1}, {"q": "Lighthouse is a...", "opts": ["Deployment tool", "Performance & SEO audit in DevTools", "Text editor", "Compiler"], "a": 1}, {"q": "Aim for a PageSpeed score of at least...", "opts": ["30", "50", "70", "90"], "a": 3}, {"q": "loading='lazy' on images...", "opts": ["Encrypts them", "Defers loading until near the viewport", "Removes them", "Compresses them"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch22-git-github.html">← Previous</a><span></span>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

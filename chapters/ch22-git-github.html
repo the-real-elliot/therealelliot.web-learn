@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git and GitHub — Web Masterclass</title>
+<meta name="description" content="Track changes, collaborate, and never lose your work again.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch22-git-github.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 7</span><span class="pill">Chapter 22</span></p>
+<h1>Git and GitHub</h1>
+<p style="color:var(--muted);font-size:1.05rem">Track changes, collaborate, and never lose your work again.</p>
+
+<h2>Why version control?</h2>
+<p>Every professional project uses Git. It records the history of every change, lets you branch off ideas safely, and collaborate with others without overwriting each other's work.</p>
+
+<h2>The essential 10 commands</h2>
+<pre><code># one-time setup
+git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+
+# start tracking a folder
+git init
+
+# save a snapshot
+git add .
+git commit -m "Initial commit"
+
+# see what happened
+git status
+git log --oneline
+
+# connect to GitHub
+git remote add origin https://github.com/you/repo.git
+git push -u origin main
+
+# get updates
+git pull
+
+# branch
+git checkout -b feature-navbar
+# ... edit files ...
+git commit -am "Add responsive navbar"
+git push -u origin feature-navbar
+
+# merge on GitHub via a Pull Request</code></pre>
+
+<h2>Publishing to GitHub Pages</h2>
+<ol>
+<li>Push your code to a GitHub repo.</li>
+<li>On GitHub: <em>Settings → Pages → Branch: main / root → Save</em>.</li>
+<li>Your site is live at <code>https://username.github.io/repo/</code>.</li>
+</ol>
+
+<h2>.gitignore</h2>
+<pre><code># .gitignore
+node_modules/
+.env
+.DS_Store
+dist/</code></pre>
+
+<h2>Best practices</h2>
+<ul>
+<li>Commit often, with clear messages ("add contact form validation").</li>
+<li>Never commit passwords or API keys — use <code>.env</code> + <code>.gitignore</code>.</li>
+<li>One feature per branch.</li>
+</ul>
+
+<h2>Exercises</h2>
+<ol>
+<li>Initialize a repo for this course's projects and push it to GitHub.</li>
+<li>Publish it via GitHub Pages.</li>
+</ol>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Save a snapshot with:", "opts": ["git save", "git commit", "git snap", "git store"], "a": 1}, {"q": "Push to the remote:", "opts": ["git send", "git push", "git upload", "git remote"], "a": 1}, {"q": ".gitignore is used to...", "opts": ["Delete files", "Prevent files from being tracked", "Encrypt files", "Merge branches"], "a": 1}, {"q": "Create and switch to a branch:", "opts": ["git branch", "git checkout -b", "git switch new", "git make"], "a": 1}, {"q": "GitHub Pages hosts...", "opts": ["Databases", "Node servers", "Static sites", "Docker images"], "a": 2}];</script><div class="chapter-nav">
+<a href="ch21-js-modern.html">← Previous</a><a href="ch23-deployment.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

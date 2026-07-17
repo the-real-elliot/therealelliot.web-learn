@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript Fundamentals — Web Masterclass</title>
+<meta name="description" content="Variables, types, operators, and control flow.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch16-js-fundamentals.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 6</span><span class="pill">Chapter 16</span></p>
+<h1>JavaScript Fundamentals</h1>
+<p style="color:var(--muted);font-size:1.05rem">Variables, types, operators, and control flow.</p>
+
+<h2>Where does JS run?</h2>
+<p>JavaScript runs in the browser (and, via Node.js, on servers). Add it to a page with:</p>
+<pre><code>&lt;script src="js/script.js"&gt;&lt;/script&gt;</code></pre>
+<p>Place it just before <code>&lt;/body&gt;</code> or use <code>defer</code>.</p>
+
+<h2>Variables</h2>
+<pre><code>let name = "Ada";      // can be reassigned
+const pi = 3.14159;    // cannot be reassigned
+// var — legacy, avoid</code></pre>
+
+<h2>Data types</h2>
+<ul>
+<li><strong>String</strong> — <code>"hello"</code> or <code>'hello'</code> or template <code>`Hi ${name}`</code></li>
+<li><strong>Number</strong> — <code>42</code>, <code>3.14</code></li>
+<li><strong>Boolean</strong> — <code>true</code>, <code>false</code></li>
+<li><strong>null</strong> — intentional emptiness</li>
+<li><strong>undefined</strong> — variable declared but no value</li>
+<li><strong>Object</strong> — <code>{ name: "Ada", age: 30 }</code></li>
+<li><strong>Array</strong> — <code>[1, 2, 3]</code></li>
+</ul>
+
+<h2>Operators</h2>
+<pre><code>+ - * / %           // math
+=== !==             // strict equality — always use these
+&& || !             // logical
+? :                 // ternary
+??                  // nullish coalescing</code></pre>
+
+<div class="callout warn"><strong>Warning:</strong> Never use <code>==</code>. It performs type coercion and creates bizarre bugs. Always use <code>===</code>.</div>
+
+<h2>Conditions</h2>
+<pre><code>if (age >= 18) {
+  console.log("adult");
+} else if (age >= 13) {
+  console.log("teen");
+} else {
+  console.log("child");
+}
+
+const label = age >= 18 ? "adult" : "minor";</code></pre>
+
+<h2>Loops</h2>
+<pre><code>for (let i = 0; i < 5; i++) console.log(i);
+
+const fruits = ["apple", "banana", "cherry"];
+for (const f of fruits) console.log(f);
+
+fruits.forEach(f => console.log(f));</code></pre>
+
+<h2>Exercises</h2>
+<ol>
+<li>Write a program that prints "FizzBuzz" for multiples of 3, "Fizz" for 3, "Buzz" for 5, and the number otherwise, for 1..30.</li>
+<li>Ask the user for their name with <code>prompt()</code> and greet them.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Variables store data, operators combine it, conditions branch, loops repeat. That's every program ever written.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Which declares a constant?", "opts": ["var", "let", "const", "fixed"], "a": 2}, {"q": "Correct strict equality operator:", "opts": ["=", "==", "===", "!="], "a": 2}, {"q": "Template literal syntax uses which quote?", "opts": ["'", "\"", "`", "/"], "a": 2}, {"q": "null represents...", "opts": ["A missing variable", "Intentional emptiness", "An error", "A false boolean"], "a": 1}, {"q": "for..of loops over...", "opts": ["Object keys", "Array values", "Numbers only", "Nothing"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch15-uiux.html">← Previous</a><a href="ch17-js-functions.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

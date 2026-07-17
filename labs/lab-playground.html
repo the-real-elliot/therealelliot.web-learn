@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Lab — Web Masterclass</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-lab="playground">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../projects/index.html">Projects</a>
+<a href="../chapters/cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+
+<section class="container wide" style="padding-top:20px">
+  <h1>🧪 Interactive Lab</h1>
+  <p style="color:var(--muted)">Write HTML, CSS and JavaScript on the left. See the live result on the right. Your code is saved automatically in your browser.</p>
+
+  <div class="lab-tabs">
+    <button class="active" data-tab="html">HTML</button>
+    <button data-tab="css">CSS</button>
+    <button data-tab="js">JavaScript</button>
+    <button id="lab-reset" style="margin-left:auto;background:transparent;color:var(--danger);border-color:var(--danger)">Reset</button>
+  </div>
+
+  <div class="lab-wrap">
+    <div>
+      <textarea id="lab-html" spellcheck="false">&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;Edit me on the left, see the result on the right.&lt;/p&gt;
+&lt;button id="btn"&gt;Click me&lt;/button&gt;</textarea>
+      <textarea id="lab-css" spellcheck="false">body{font-family:system-ui,sans-serif;padding:32px;background:#f6f8ff;color:#0b1020}
+h1{color:#6ea8ff}
+button{background:#6ea8ff;color:white;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}</textarea>
+      <textarea id="lab-js" spellcheck="false">document.getElementById('btn').addEventListener('click', () =&gt; {
+  alert('You clicked!');
+});</textarea>
+    </div>
+    <iframe id="lab-frame" title="Preview" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+  </div>
+
+  <div class="callout tip" style="margin-top:20px">
+    <strong>Lab challenges:</strong>
+    <ul>
+      <li>Style the button with a gradient background.</li>
+      <li>Add an input and echo its value into a paragraph as the user types.</li>
+      <li>Fetch <code>https://jsonplaceholder.typicode.com/users/1</code> and display the name.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/lab.js"></script>
+</body></html>

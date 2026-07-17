@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrays and Objects — Web Masterclass</title>
+<meta name="description" content="Working with the two most important data structures.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch18-js-arrays-objects.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 6</span><span class="pill">Chapter 18</span></p>
+<h1>Arrays and Objects</h1>
+<p style="color:var(--muted);font-size:1.05rem">Working with the two most important data structures.</p>
+
+<h2>Objects</h2>
+<pre><code>const user = { name: "Ada", age: 30, admin: false };
+user.name;         // "Ada"
+user["age"];       // 30
+user.email = "a@b.com";  // add
+delete user.admin;       // remove
+
+// destructure
+const { name, age } = user;
+
+// spread / merge
+const updated = { ...user, age: 31 };</code></pre>
+
+<h2>Arrays</h2>
+<pre><code>const nums = [1, 2, 3];
+nums.length;         // 3
+nums.push(4);        // add end
+nums.pop();          // remove end
+nums.unshift(0);     // add start
+nums.shift();        // remove start
+nums.includes(2);    // true</code></pre>
+
+<h2>The big four: map, filter, reduce, forEach</h2>
+<pre><code>const nums = [1, 2, 3, 4];
+
+nums.map(n => n * 2);           // [2, 4, 6, 8]
+nums.filter(n => n % 2 === 0);  // [2, 4]
+nums.reduce((sum, n) => sum + n, 0); // 10
+nums.forEach(n => console.log(n));</code></pre>
+
+<h3>Line-by-line: reduce</h3>
+<ul>
+<li>Takes a callback <code>(accumulator, current) =&gt; newAccumulator</code></li>
+<li>Second arg is the initial accumulator (here <code>0</code>).</li>
+<li>Returns a single value — perfect for sums, grouping, flattening.</li>
+</ul>
+
+<h2>Iterating objects</h2>
+<pre><code>Object.keys(user);     // ["name", "age"]
+Object.values(user);   // ["Ada", 30]
+Object.entries(user);  // [["name","Ada"], ["age",30]]
+
+for (const [key, value] of Object.entries(user)) {
+  console.log(key, value);
+}</code></pre>
+
+<h2>Exercises</h2>
+<ol>
+<li>Given an array of user objects, return only those older than 18.</li>
+<li>Sum the prices of items in a cart.</li>
+<li>Group an array of strings by first letter.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Master <code>map</code>, <code>filter</code>, and <code>reduce</code> — they replace 90% of hand-written loops in modern code.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "map returns...", "opts": ["The same array mutated", "A new transformed array", "A single number", "Undefined"], "a": 1}, {"q": "reduce is best for...", "opts": ["Sorting", "Combining values into one", "Filtering", "Removing items"], "a": 1}, {"q": "Spread operator syntax:", "opts": ["**obj", "...obj", "<obj>", "spread(obj)"], "a": 1}, {"q": "Object.entries returns...", "opts": ["Only keys", "Only values", "Array of [key,value] pairs", "JSON string"], "a": 2}, {"q": "To add to the end of an array:", "opts": ["shift", "pop", "push", "unshift"], "a": 2}];</script><div class="chapter-nav">
+<a href="ch17-js-functions.html">← Previous</a><a href="ch19-dom-events.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ES Modules, localStorage, Errors, Debugging — Web Masterclass</title>
+<meta name="description" content="The bits that make real-world JavaScript projects work.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch21-js-modern.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 6</span><span class="pill">Chapter 21</span></p>
+<h1>ES Modules, localStorage, Errors, Debugging</h1>
+<p style="color:var(--muted);font-size:1.05rem">The bits that make real-world JavaScript projects work.</p>
+
+<h2>ES Modules</h2>
+<p>Split code into files that <code>import</code> and <code>export</code> from each other.</p>
+<pre><code>// math.js
+export function add(a, b) { return a + b; }
+export const PI = 3.14159;
+
+// main.js
+import { add, PI } from "./math.js";
+console.log(add(2, 3), PI);</code></pre>
+<p>In HTML, mark the entry point as a module:</p>
+<pre><code>&lt;script type="module" src="js/main.js"&gt;&lt;/script&gt;</code></pre>
+
+<h2>localStorage</h2>
+<pre><code>localStorage.setItem("theme", "dark");
+const theme = localStorage.getItem("theme"); // "dark"
+localStorage.removeItem("theme");
+localStorage.clear();</code></pre>
+<p>Everything you store is a <em>string</em>. For objects, stringify first:</p>
+<pre><code>localStorage.setItem("cart", JSON.stringify(cart));
+const cart = JSON.parse(localStorage.getItem("cart") || "[]");</code></pre>
+
+<h2>Error handling</h2>
+<pre><code>try {
+  risky();
+} catch (err) {
+  console.error("Something broke:", err.message);
+} finally {
+  cleanup();
+}</code></pre>
+
+<h2>Debugging</h2>
+<ul>
+<li><code>console.log(x)</code> — the classic.</li>
+<li><code>console.table(arr)</code> — beautiful array/object output.</li>
+<li>Add a <code>debugger;</code> line to pause execution in DevTools.</li>
+<li>DevTools → Sources → set breakpoints by clicking line numbers.</li>
+</ul>
+
+<h2>Common performance tips</h2>
+<ul>
+<li>Debounce input handlers (search, resize).</li>
+<li>Avoid layout thrashing — read then write DOM, don't interleave.</li>
+<li>Lazy-load images with <code>loading="lazy"</code>.</li>
+</ul>
+
+<h2>Summary</h2>
+<p>Modules keep code clean, localStorage persists data, try/catch keeps you sane, and DevTools is your microscope. You now have a full JavaScript toolkit.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Enable ES modules in HTML with:", "opts": ["type='module'", "module='true'", "import='es'", "es='6'"], "a": 0}, {"q": "localStorage stores...", "opts": ["Any object", "Only strings", "JSON automatically", "Binary blobs"], "a": 1}, {"q": "try/catch's optional third block is:", "opts": ["finally", "then", "else", "end"], "a": 0}, {"q": "Debounce is used to...", "opts": ["Speed up code", "Limit how often a handler runs", "Delete events", "Handle errors"], "a": 1}, {"q": "To pause in DevTools from code:", "opts": ["debug()", "pause;", "debugger;", "stop;"], "a": 2}];</script><div class="chapter-nav">
+<a href="ch20-async-fetch.html">← Previous</a><a href="ch22-git-github.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

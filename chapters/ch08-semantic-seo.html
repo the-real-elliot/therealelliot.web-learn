@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semantic HTML and SEO Basics — Web Masterclass</title>
+<meta name="description" content="Use the right tag for the right job and Google will thank you.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch08-semantic-seo.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 3</span><span class="pill">Chapter 8</span></p>
+<h1>Semantic HTML and SEO Basics</h1>
+<p style="color:var(--muted);font-size:1.05rem">Use the right tag for the right job and Google will thank you.</p>
+
+<h2>What is semantic HTML?</h2>
+<p>Semantic tags describe <em>what content is</em>, not just how it should look. <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, and <code>&lt;footer&gt;</code> tell the browser and search engines the role of a section — where a plain <code>&lt;div&gt;</code> tells them nothing.</p>
+
+<h2>The landmark tags</h2>
+<div class="diagram">
++-------------------------------------------------------------+
+| &lt;header&gt;    Logo, site nav                                   |
++-------------------------------------------------------------+
+| &lt;nav&gt;       Primary navigation                              |
++-------------------------------------------------------------+
+| &lt;main&gt;                                                      |
+|   &lt;article&gt;   A blog post, product, etc.                    |
+|   &lt;section&gt;   A themed group of content                     |
+|   &lt;aside&gt;     Sidebar / tangentially related                |
+| &lt;/main&gt;                                                     |
++-------------------------------------------------------------+
+| &lt;footer&gt;   Copyright, secondary links                       |
++-------------------------------------------------------------+
+</div>
+
+<h2>Example</h2>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Blog&lt;/h1&gt;
+    &lt;nav&gt;&lt;a href="/"&gt;Home&lt;/a&gt; &lt;a href="/about"&gt;About&lt;/a&gt;&lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Why semantic HTML matters&lt;/h2&gt;
+      &lt;p&gt;...&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;&lt;h3&gt;About the author&lt;/h3&gt;&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;© 2025&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+<h2>SEO basics</h2>
+<ul>
+<li><strong>Title</strong> — unique per page, under 60 characters, includes your main keyword.</li>
+<li><strong>Meta description</strong> — under 160 characters. Appears in Google's search snippet.</li>
+<li><strong>One h1</strong> per page. Use it for the actual topic.</li>
+<li><strong>Alt text</strong> on all images.</li>
+<li><strong>Semantic structure</strong> — headings in order, landmark tags.</li>
+<li><strong>Fast loading</strong> — compress images, minify CSS/JS.</li>
+<li><strong>Mobile friendly</strong> — Google uses mobile-first indexing.</li>
+<li><strong>HTTPS</strong> — a small ranking boost.</li>
+</ul>
+
+<h2>Open Graph and Twitter cards</h2>
+<pre><code>&lt;meta property="og:title" content="Why semantic HTML matters"&gt;
+&lt;meta property="og:description" content="Use the right tag for the right job."&gt;
+&lt;meta property="og:image" content="https://example.com/preview.jpg"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
+<p>These control how your page looks when shared on social media.</p>
+
+<h2>Exercises</h2>
+<ol>
+<li>Take a page you built with &lt;div&gt;s and replace them with semantic tags.</li>
+<li>Add title, meta description, and Open Graph tags.</li>
+<li>Run <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a> on it.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Semantic tags help humans, screen readers, and search engines all at once — with zero visual cost. Combined with a proper &lt;title&gt; and meta description, you get free SEO gains.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Which is a semantic tag?", "opts": ["&lt;div&gt;", "&lt;span&gt;", "&lt;article&gt;", "&lt;box&gt;"], "a": 2}, {"q": "How many &lt;h1&gt; per page ideally?", "opts": ["Zero", "One", "Three", "Six"], "a": 1}, {"q": "Meta description ideal length:", "opts": ["Under 20 chars", "Under 160 chars", "At least 500 chars", "No limit"], "a": 1}, {"q": "Which tag holds the primary navigation?", "opts": ["&lt;menu&gt;", "&lt;nav&gt;", "&lt;links&gt;", "&lt;topbar&gt;"], "a": 1}, {"q": "Open Graph tags control...", "opts": ["Databases", "Social-media preview cards", "Analytics", "Fonts"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch07-html-forms.html">← Previous</a><a href="ch09-css-fundamentals.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

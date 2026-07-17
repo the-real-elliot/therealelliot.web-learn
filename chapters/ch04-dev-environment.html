@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setting Up Your Development Environment — Web Masterclass</title>
+<meta name="description" content="Install VS Code, configure extensions, and learn the tools every web dev uses daily.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch04-dev-environment.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 2</span><span class="pill">Chapter 4</span></p>
+<h1>Setting Up Your Development Environment</h1>
+<p style="color:var(--muted);font-size:1.05rem">Install VS Code, configure extensions, and learn the tools every web dev uses daily.</p>
+
+<h2>Introduction</h2>
+<p>You need three things to build websites: a modern web browser, a good code editor, and a folder to store your files. That's it — no paid tools, no expensive computer.</p>
+
+<h2>Step 1 — Install a modern browser</h2>
+<p>Use <strong>Chrome</strong>, <strong>Firefox</strong>, or <strong>Edge</strong>. All three ship excellent developer tools (called <em>DevTools</em>). Press <kbd>F12</kbd> on any web page to open them.</p>
+
+<h2>Step 2 — Install VS Code</h2>
+<p>Download <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">Visual Studio Code</a>. It's free, made by Microsoft, and is the industry standard for web development.</p>
+
+<h3>Recommended extensions</h3>
+<ul>
+<li><strong>Live Server</strong> — right-click any HTML file → "Open with Live Server" and your page reloads whenever you save.</li>
+<li><strong>Prettier</strong> — auto-formats your code on save.</li>
+<li><strong>Auto Rename Tag</strong> — rename an opening tag and the closing tag renames automatically.</li>
+<li><strong>Path Intellisense</strong> — autocompletes file paths.</li>
+</ul>
+
+<h2>Step 3 — Your first folder</h2>
+<div class="diagram">
+my-first-website/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── images/
+</div>
+<p>Open the folder in VS Code (<em>File → Open Folder</em>) and you're ready to code.</p>
+
+<h2>Emmet — type less, do more</h2>
+<p>VS Code has <strong>Emmet</strong> built in. Type <code>!</code> in an empty HTML file and press <kbd>Tab</kbd>: it expands into a full HTML skeleton. Type <code>ul&gt;li*5</code> and press <kbd>Tab</kbd>: you get a <code>&lt;ul&gt;</code> with five <code>&lt;li&gt;</code> children. Magic.</p>
+
+<h2>DevTools tour</h2>
+<ul>
+<li><strong>Elements</strong> — inspect and live-edit HTML/CSS.</li>
+<li><strong>Console</strong> — run JavaScript instantly.</li>
+<li><strong>Network</strong> — see every request the page makes.</li>
+<li><strong>Application</strong> — cookies, localStorage.</li>
+<li><strong>Device toolbar</strong> (📱 icon) — preview mobile layouts.</li>
+</ul>
+
+<div class="callout tip"><strong>Pro tip:</strong> In DevTools Console, type <code>document.body.style.background = 'pink'</code> on any website. Nothing is permanent — refresh to reset — but it's a fun way to see how the DOM works.</div>
+
+<h2>Productivity shortcuts</h2>
+<table>
+<tr><th>Shortcut</th><th>What it does</th></tr>
+<tr><td>Ctrl/⌘ + S</td><td>Save file</td></tr>
+<tr><td>Ctrl/⌘ + P</td><td>Quick file open</td></tr>
+<tr><td>Ctrl/⌘ + D</td><td>Multi-select next occurrence</td></tr>
+<tr><td>Alt + ↑/↓</td><td>Move line up/down</td></tr>
+<tr><td>Ctrl/⌘ + /</td><td>Comment / uncomment line</td></tr>
+</table>
+
+<h2>Exercises</h2>
+<ol>
+<li>Install VS Code and Live Server. Create <code>index.html</code>, put <code>&lt;h1&gt;Hello!&lt;/h1&gt;</code> in it, and open with Live Server.</li>
+<li>Open DevTools on this page and edit the <code>&lt;h1&gt;</code> to say your name.</li>
+<li>Practice five Emmet abbreviations of your choice.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>A browser and VS Code are all you need. Learn Live Server, Emmet, and DevTools early — they'll save you thousands of hours over your career.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Which key opens DevTools in Chrome?", "opts": ["F5", "F12", "Alt+D", "Ctrl+P"], "a": 1}, {"q": "Live Server does what?", "opts": ["Deploys sites", "Auto-reloads pages on save", "Compiles CSS", "Hosts a database"], "a": 1}, {"q": "Emmet's <code>ul&gt;li*3</code> creates...", "opts": ["3 unordered lists", "A list of 3 items", "An input", "A table"], "a": 1}, {"q": "Which is NOT a DevTools panel?", "opts": ["Elements", "Console", "Network", "Compiler"], "a": 3}, {"q": "The best VS Code formatter extension is...", "opts": ["Prettier", "Live Share", "GitLens", "Docker"], "a": 0}];</script><div class="chapter-nav">
+<a href="ch03-static-vs-dynamic.html">← Previous</a><a href="ch05-html-fundamentals.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

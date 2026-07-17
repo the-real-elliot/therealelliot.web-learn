@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Functions and Scope — Web Masterclass</title>
+<meta name="description" content="The building blocks of every program.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch17-js-functions.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 6</span><span class="pill">Chapter 17</span></p>
+<h1>Functions and Scope</h1>
+<p style="color:var(--muted);font-size:1.05rem">The building blocks of every program.</p>
+
+<h2>Function declarations</h2>
+<pre><code>function greet(name) {
+  return `Hello, ${name}!`;
+}
+console.log(greet("Ada"));</code></pre>
+
+<h2>Function expressions & arrow functions</h2>
+<pre><code>const greet = function(name) { return `Hello, ${name}!`; };
+const greet = (name) => `Hello, ${name}!`;
+const add   = (a, b) => a + b;
+const log   = () => console.log("hi");</code></pre>
+
+<h2>Default parameters</h2>
+<pre><code>function greet(name = "friend") { return `Hi ${name}`; }
+greet();       // "Hi friend"
+greet("Ada");  // "Hi Ada"</code></pre>
+
+<h2>Scope</h2>
+<ul>
+<li><strong>Block scope</strong> — <code>let</code>/<code>const</code> only exist inside their <code>{}</code>.</li>
+<li><strong>Function scope</strong> — variables are local to the function.</li>
+<li><strong>Global scope</strong> — declared outside any function/block.</li>
+</ul>
+
+<h2>Closures</h2>
+<pre><code>function counter() {
+  let n = 0;
+  return () => ++n;
+}
+const c = counter();
+c(); // 1
+c(); // 2
+c(); // 3</code></pre>
+<p>The inner function <em>closes over</em> the variable <code>n</code> — it keeps living even after <code>counter()</code> returned.</p>
+
+<h2>Best practices</h2>
+<ul>
+<li>Keep functions small — one job each.</li>
+<li>Name them like verbs: <code>fetchUser</code>, <code>renderCard</code>, <code>toKebab</code>.</li>
+<li>Pure functions (no side effects) are easier to test.</li>
+</ul>
+
+<h2>Exercises</h2>
+<ol>
+<li>Write a function <code>isPalindrome(str)</code>.</li>
+<li>Write a closure-based <code>makeCounter(start)</code>.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Functions turn code into re-usable, testable units. Arrow functions + default params + closures are used constantly in modern JS.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "Arrow function syntax:", "opts": ["=>", "->", "=<", "->="], "a": 0}, {"q": "let/const are scoped to...", "opts": ["File", "Function", "Block", "Global"], "a": 2}, {"q": "A closure lets an inner function...", "opts": ["Return early", "Access outer variables after they'd normally be gone", "Rewrite outer variables", "Delete outer variables"], "a": 1}, {"q": "A pure function...", "opts": ["Uses arrow syntax", "Has no side effects", "Is short", "Uses const"], "a": 1}, {"q": "Default param syntax:", "opts": ["name = 'x'", "name:'x'", "default name='x'", "name || 'x' (only)"], "a": 0}];</script><div class="chapter-nav">
+<a href="ch16-js-fundamentals.html">← Previous</a><a href="ch18-js-arrays-objects.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>

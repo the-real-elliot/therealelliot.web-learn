@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forms and Inputs — Web Masterclass</title>
+<meta name="description" content="Collecting information from users the right way.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-chapter="chapters/ch07-html-forms.html">
+<header class="site-header"><div class="nav">
+<a class="brand" href="../index.html">📘 <span>Web Masterclass</span></a>
+<nav class="nav-links">
+<a href="../index.html#toc">Contents</a>
+<a href="../labs/lab-playground.html">Lab</a>
+<a href="../projects/index.html">Projects</a>
+<a href="cheatsheet.html">Cheatsheet</a>
+</nav></div></header>
+<article class="chapter">
+<p><span class="pill">Part 3</span><span class="pill">Chapter 7</span></p>
+<h1>Forms and Inputs</h1>
+<p style="color:var(--muted);font-size:1.05rem">Collecting information from users the right way.</p>
+
+<h2>Introduction</h2>
+<p>Forms are how users talk back to your website — logging in, searching, checking out. HTML gives you every widget you need built into the browser.</p>
+
+<h2>The basic form</h2>
+<pre><code>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+
+  &lt;label for="pass"&gt;Password&lt;/label&gt;
+  &lt;input id="pass" name="password" type="password" minlength="8" required&gt;
+
+  &lt;button type="submit"&gt;Log in&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<h3>Line-by-line</h3>
+<ul>
+<li><code>action</code> — the URL that receives the data.</li>
+<li><code>method="post"</code> — sends data in the request body (use <code>get</code> for searches).</li>
+<li><code>&lt;label for="id"&gt;</code> — links the label to the input, improving accessibility and click targets.</li>
+<li><code>required</code>, <code>minlength</code>, <code>type="email"</code> — built-in validation with zero JavaScript.</li>
+</ul>
+
+<h2>Every input type</h2>
+<table>
+<tr><th>Type</th><th>Use</th></tr>
+<tr><td>text</td><td>Single-line text</td></tr>
+<tr><td>email</td><td>Email address with validation</td></tr>
+<tr><td>password</td><td>Hidden characters</td></tr>
+<tr><td>number</td><td>Numeric input with spinner</td></tr>
+<tr><td>tel</td><td>Phone number (opens numeric keypad on mobile)</td></tr>
+<tr><td>url</td><td>URL with validation</td></tr>
+<tr><td>date / time / datetime-local</td><td>Native pickers</td></tr>
+<tr><td>checkbox</td><td>Multi-select boolean</td></tr>
+<tr><td>radio</td><td>Pick one from a group</td></tr>
+<tr><td>range</td><td>Slider</td></tr>
+<tr><td>color</td><td>Color picker</td></tr>
+<tr><td>file</td><td>Upload file(s)</td></tr>
+<tr><td>hidden</td><td>Sent with form, invisible</td></tr>
+</table>
+
+<h2>Textareas and selects</h2>
+<pre><code>&lt;textarea name="message" rows="4"&gt;&lt;/textarea&gt;
+
+&lt;select name="country"&gt;
+  &lt;option value=""&gt;Choose…&lt;/option&gt;
+  &lt;option value="pk"&gt;Pakistan&lt;/option&gt;
+  &lt;option value="us"&gt;United States&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+
+<h2>Accessibility checklist</h2>
+<ul>
+<li>Every input has a &lt;label&gt;.</li>
+<li>Group related radios/checkboxes inside a &lt;fieldset&gt; with a &lt;legend&gt;.</li>
+<li>Use <code>autocomplete</code> attributes (e.g. <code>autocomplete="email"</code>).</li>
+<li>Show errors in text, not just red borders.</li>
+</ul>
+
+<h2>Exercises</h2>
+<ol>
+<li>Build a contact form with name, email, subject dropdown, and message.</li>
+<li>Add HTML5 validation (required, minlength, pattern).</li>
+<li>Try submitting and watch the browser's built-in error messages.</li>
+</ol>
+
+<h2>Summary</h2>
+<p>Modern HTML gives you dozens of input types with built-in validation and mobile-friendly keyboards. Use them — you rarely need JavaScript for basic form UX.</p>
+<h2>Quiz</h2><div class="quiz" id="quiz"></div><script>window.QUIZ_DATA = [{"q": "To collect an email address:", "opts": ["type='text'", "type='email'", "type='mail'", "type='address'"], "a": 1}, {"q": "Which associates a label with an input?", "opts": ["for + id", "name + id", "for + name", "class"], "a": 0}, {"q": "Which attribute makes a field mandatory?", "opts": ["needed", "required", "mandatory", "must"], "a": 1}, {"q": "A group of mutually exclusive options should be...", "opts": ["Checkboxes", "Radio buttons", "Select multiple", "Range sliders"], "a": 1}, {"q": "Which method hides the data in the URL?", "opts": ["GET", "POST", "PUT", "HEAD"], "a": 1}];</script><div class="chapter-nav">
+<a href="ch06-html-media.html">← Previous</a><a href="ch08-semantic-seo.html">Next →</a>
+</div>
+</article>
+<footer class="site-footer">© Web Development Masterclass</footer>
+<script src="../js/main.js"></script>
+<script src="../js/quiz.js"></script>
+</body></html>
